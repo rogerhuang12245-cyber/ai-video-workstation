@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映序 · AI 视频工作台</title>
+<link rel="stylesheet" href="/style.css">
+<body>
+<aside>
+<strong><b>▶</b> 映序</strong>
+<small>AI 视频工作台　V1.0</small>
+<nav>
+<button data-page="home">▦　项目总览</button>
+<button data-page="library">✧　提示词库</button>
+<button data-page="settings">⚙　工作台设置</button>
+</nav>
+<footer>●　数据保存在本机</footer>
+</aside>
+<main>
+<section id="home">
+<header><h1>项目总览</h1><button id="new">＋ 新建项目</button></header>
+<div id="stats"></div>
+<header><h2>我的项目</h2><select id="filter"><option>全部状态</option><option>待制作</option><option>制作中</option><option>已完成</option></select></header>
+<div id="projects"></div>
+</section>
+<section id="editor" hidden>
+<header><button class="light" id="back">← 项目总览</button><button id="save">保存项目</button></header>
+<article>
+<div class="row"><input id="title" placeholder="项目名称" maxlength="100"><select id="status"><option>待制作</option><option>制作中</option><option>已完成</option></select></div>
+<h2>视频脚本</h2><textarea id="script" rows="6" placeholder="在这里写下故事、解说词或制作要求…"></textarea>
+</article>
+<article><h2>素材库</h2>
+<div class="row"><select id="kind"><option>图片</option><option>视频</option><option>配音</option><option>音乐</option></select><input id="files" type="file" multiple><button id="upload">导入素材</button></div>
+<div id="assets"></div></article>
+<article><header><h2>分镜时间线</h2><button class="light" id="add">＋ 添加镜头</button></header>
+<p>按编号升序合成。旁白用于字幕，声音请另选配音文件。</p>
+<div id="shots"></div></article>
+<article><h2>成片输出</h2><label>背景音乐<select id="music"></select></label>
+<p>横屏 1280 × 720 · 30 帧/秒 · 原视频静音 · 输出前自动保存</p>
+<div class="row"><button id="render">合成 MP4</button><button class="light" id="export">导出剪映素材包</button></div></article>
+</section>
+<section id="library" hidden>
+<h1>提示词库</h1>
+<article><label>视频类型<input id="category" placeholder="例如：旅行纪录片"></label>
+<label>提示词<textarea id="content" rows="5" placeholder="描述主体、光线、景别与镜头运动…"></textarea></label>
+<button id="record">保存提示词</button></article>
+<div id="prompts"></div>
+</section>
+<section id="settings" hidden>
+<h1>工作台设置</h1>
+<article><h2>视频编码</h2>
+<label>FFmpeg 路径<input id="ffmpeg" placeholder="ffmpeg 或 ffmpeg.exe 的完整路径"></label>
+<label>编码器<select id="encoder"><option value="libx264">CPU 软件编码（兼容模式）</option><option value="h264_nvenc">NVIDIA NVENC 显卡加速</option></select></label>
+<button id="configure">检测并保存</button></article>
+</section>
+</main>
+<dialog><form id="creation"><h2>新建项目</h2><input id="name" placeholder="输入项目名称" maxlength="100" autofocus><p></p><button>创建项目</button> <button type="button" class="light" id="cancel">取消</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/app.js"></script>
+</body></html>
